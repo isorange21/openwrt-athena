@@ -1,0 +1,10 @@
+# 雅典娜 RE-CS-02 单设备配置
+# 目标：京东云雅典娜 RE-CS-02（IPQ6010）
+# 源码：VIKINGYFY/immortalwrt，owrt 分支（NSS 12.5，内核 6.12）
+
+# 设备平台
+CONFIG_TARGET_qualcommax=y
+CONFIG_TARGET_qualcommax_ipq60xx=y
+
+# 设备：只编雅典娜 RE-CS-02
+CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_jdcloud_re-cs-02=y
