@@ -1,0 +1,36 @@
+# 雅典娜 RE-CS-02 单设备编译
+# 源码：VIKINGYFY/immortalwrt，owrt 分支（NSS 12.5，内核 6.12）
+# 配置：Config/ATHENA.txt（只编 RE-CS-02）+ Config/GENERAL.txt（含 OpenClash）
+# 触发：手动点 Run workflow，或推送到 main 分支
+
+name: ATHENA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Config/ATHENA.txt'
+      - 'Config/GENERAL.txt'
+      - 'Scripts/**'
+      - '.github/workflows/ATHENA.yml'
+
+permissions: write-all
+
+jobs:
+  build:
+    name: ATHENA-RE-CS-02
+    uses: ./.github/workflows/WRT-CORE.yml
+    with:
+      WRT_CONFIG: ATHENA
+      WRT_THEME: vantage
+      WRT_NAME: Athena
+      WRT_SSID: Athena
+      WRT_WORD: 12345678
+      WRT_IP: 192.168.1.1
+      WRT_PW: 无
+      WRT_REPO: https://github.com/VIKINGYFY/immortalwrt.git
+      WRT_BRANCH: owrt
+      WRT_SOURCE: VIKINGYFY/immortalwrt
+      WRT_TEST: false
