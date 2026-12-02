@@ -24,11 +24,11 @@ jobs:
     uses: ./.github/workflows/WRT-CORE.yml
     with:
       WRT_CONFIG: ATHENA
-      WRT_THEME: vantage
-      WRT_NAME: Athena
+      WRT_THEME: argon
+      WRT_NAME: root
       WRT_SSID: Athena
       WRT_WORD: 12345678
-      WRT_IP: 192.168.1.1
+      WRT_IP: 192.168.188.1
       WRT_PW: 无
       WRT_REPO: https://github.com/VIKINGYFY/immortalwrt.git
       WRT_BRANCH: owrt
