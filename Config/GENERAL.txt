@@ -1,5 +1,6 @@
 # 精简版：只留 OpenClash + 必需的驱动和工具 + 用户指定的三个插件和全部硬件驱动
 # 2026-12-02 用户定：去掉 homeproxy、upnp、gecoosac、natmapt、wolultra 等；保留 autoreboot、diskmanager、samba4 和全部硬件相关驱动工具
+# 2026-12-08 用户确认：加 ttyd（网页终端）+ tcpdump-mini、nano、ethtool、mtr 四个诊断工具，一次重编
 
 # OpenClash（预装，vernesong/OpenClash dev 分支，由 Scripts/Packages.sh 拉取）
 CONFIG_PACKAGE_luci-app-openclash=y
@@ -8,6 +9,8 @@ CONFIG_PACKAGE_luci-app-openclash=y
 CONFIG_PACKAGE_luci-app-autoreboot=y
 CONFIG_PACKAGE_luci-app-diskmanager=y
 CONFIG_PACKAGE_luci-app-samba4=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_ttyd=y
 
 # 删除不需要的插件
 CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
@@ -109,6 +112,7 @@ CONFIG_PACKAGE_cgdisk=y
 CONFIG_PACKAGE_cpufreq=y
 CONFIG_PACKAGE_curl=y
 CONFIG_PACKAGE_dmesg=y
+CONFIG_PACKAGE_ethtool=y
 CONFIG_PACKAGE_exfat-fsck=y
 CONFIG_PACKAGE_exfat-mkfs=y
 CONFIG_PACKAGE_fdisk=y
@@ -120,13 +124,16 @@ CONFIG_PACKAGE_libimobiledevice=y
 CONFIG_PACKAGE_libnvme=y
 CONFIG_PACKAGE_lsblk=y
 CONFIG_PACKAGE_mmc-utils=y
+CONFIG_PACKAGE_mtr=y
 CONFIG_PACKAGE_nand-utils=y
+CONFIG_PACKAGE_nano=y
 CONFIG_PACKAGE_nvme-cli=y
 CONFIG_PACKAGE_proto-bonding=y
 CONFIG_PACKAGE_sfdisk=y
 CONFIG_PACKAGE_sgdisk=y
 CONFIG_PACKAGE_smartmontools=y
 CONFIG_PACKAGE_smartmontools-drivedb=y
+CONFIG_PACKAGE_tcpdump-mini=y
 CONFIG_PACKAGE_usb-modeswitch=y
 CONFIG_PACKAGE_usbmuxd=y
 CONFIG_PACKAGE_usbutils=y
