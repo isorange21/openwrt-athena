@@ -29,13 +29,7 @@ echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
-if [ "$WRT_THEME" = "maofan" ]; then
-	# MaoFan 无 luci-app-maofan-config，另需 maofan-data 与 maofan-stun
-	echo "CONFIG_PACKAGE_maofan-data=y" >> ./.config
-	echo "CONFIG_PACKAGE_maofan-stun=y" >> ./.config
-else
-	echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
-fi
+echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
 # 默认主题指向 $WRT_THEME（luci 初始 mediaurlbase）
 find ./feeds/luci/modules/luci-base/ -type f -path "*etc/config/luci" -exec sed -i "s|/luci-static/bootstrap|/luci-static/$WRT_THEME|g" {} +
 
