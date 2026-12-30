@@ -29,7 +29,28 @@ echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
-echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
+if [ "$WRT_THEME" = "maofan" ]; then
+	# MaoFan 无 luci-app-maofan-config，另需 maofan-data 与 maofan-stun
+	echo "CONFIG_PACKAGE_maofan-data=y" >> ./.config
+	echo "CONFIG_PACKAGE_maofan-stun=y" >> ./.config
+else
+	echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
+fi
+# 默认主题指向 $WRT_THEME（luci 初始 mediaurlbase）
+find ./feeds/luci/modules/luci-base/ -type f -path "*etc/config/luci" -exec sed -i "s|/luci-static/bootstrap|/luci-static/$WRT_THEME|g" {} +
+
+# Mihomo 最新正式版内核集成进固件（2026-12-28 用户定：编译时自动拉最新正式版，刷机即用）
+# OpenClash 内核路径 /etc/openclash/core/clash_meta，经 files/ overlay 注入
+MIHOMO_URL=$(curl -sL "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest" | jq -r '.assets[] | select(.name | test("^mihomo-linux-arm64-v[0-9.]+\\.gz$")) | .browser_download_url' | head -n 1)
+if [ -z "$MIHOMO_URL" ]; then
+	echo "Mihomo latest release asset not found!" >&2
+	exit 1
+fi
+echo "Mihomo core: $MIHOMO_URL"
+mkdir -p ./files/etc/openclash/core
+curl -sL "$MIHOMO_URL" | gzip -dc > ./files/etc/openclash/core/clash_meta
+chmod +x ./files/etc/openclash/core/clash_meta
+ls -l ./files/etc/openclash/core/clash_meta
 
 #引入私有扩展配置
 if [ -f "$GITHUB_WORKSPACE/Config/PRIVATE.txt" ]; then
