@@ -4,6 +4,15 @@
 
 set -euo pipefail
 
+# Upstream removed the packages-feed Rust toolchain (immortalwrt/packages
+# 3a9f8b5): the build system now ships its own (tools/rust +
+# include/rust-values.mk, prebuilt by default), and honk builds with its
+# rustup-pinned toolchains. Nothing to prepare in that layout.
+if [ ! -f "$PWD/feeds/packages/lang/rust/rust-values.mk" ] && [ -f "$PWD/include/rust-values.mk" ]; then
+	echo "Build system provides its own Rust toolchain (tools/rust); skipping feed-rust preparation."
+	exit 0
+fi
+
 RUST_FEED="$PWD/feeds/packages/lang/rust"
 RUST_MAKEFILE="$RUST_FEED/Makefile"
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
