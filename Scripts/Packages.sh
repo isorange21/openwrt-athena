@@ -90,10 +90,6 @@ UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
 UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 
-# MaoFan 主题三件套（2026-12-29 用户定，取代 Argon 为默认主题）
-# 仓库 packages/ 下为 maofan-data、maofan-stun、luci-app-maofan、luci-theme-maofan，无 luci-app-maofan-config
-UPDATE_PACKAGE "maofan" "huladabang/luci-theme-maofan" "main" "pkg"
-
 #更新软件包版本
 UPDATE_VERSION() {
 	local PKG_NAME=$1
