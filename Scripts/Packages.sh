@@ -94,15 +94,6 @@ UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 # 仓库 packages/ 下为 maofan-data、maofan-stun、luci-app-maofan、luci-theme-maofan，无 luci-app-maofan-config
 UPDATE_PACKAGE "maofan" "huladabang/luci-theme-maofan" "main" "pkg"
 
-# honk + luci-app-honk 编入固件（2026-12-29 用户定）
-# daeuniverse/openwrt-packages 为 feed 仓库，复制包目录进 package/，honk 源码按上游 tag 克隆到 honk/src
-git clone --depth=1 --single-branch --branch main "https://github.com/daeuniverse/openwrt-packages.git" ./package/daeuniverse-openwrt-packages
-for PKG in honk honk-geodata luci-app-honk luci-lib-daeuniverse vmlinux-btf-builtin; do
-	cp -rf "./package/daeuniverse-openwrt-packages/$PKG" ./package/
-done
-rm -rf ./package/daeuniverse-openwrt-packages
-git clone --depth=1 --single-branch --branch v0.1.0-beta.8 "https://github.com/daeuniverse/honk.git" ./package/honk/src
-
 #更新软件包版本
 UPDATE_VERSION() {
 	local PKG_NAME=$1
