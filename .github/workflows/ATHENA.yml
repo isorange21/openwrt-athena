@@ -24,7 +24,7 @@ jobs:
     uses: ./.github/workflows/WRT-CORE.yml
     with:
       WRT_CONFIG: ATHENA
-      WRT_THEME: maofan
+      WRT_THEME: argon
       WRT_NAME: Athena
       WRT_SSID: Athena
       WRT_WORD: 12345678
