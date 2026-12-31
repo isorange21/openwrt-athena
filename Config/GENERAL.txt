@@ -163,11 +163,10 @@ CONFIG_PACKAGE_kmod-iptunnel6=y
 CONFIG_PACKAGE_printer-support=y
 CONFIG_PACKAGE_kmod-usb-printer=y
 
-# 内核 BTF（2026-12-31 用户确认重编）：honk/dae CO-RE eBPF 必需，
-# 上一版无 BTF 导致 honk 跑不起来。BTF 依赖 DEBUG_INFO 且不能开 REDUCED。
-CONFIG_KERNEL_DEBUG_INFO=y
-CONFIG_KERNEL_DEBUG_INFO_BTF=y
-# CONFIG_KERNEL_DEBUG_INFO_REDUCED is not set
+# 外置 BTF（2026-12-31 用户选）：内置 BTF 把内核撑到 7.70MB 超雅典娜 6MB 分区，
+# 改集成 vmlinux-btf 包（QiuSimons，Packages.sh 克隆），BTF 放 /usr/lib/debug/boot/vmlinux，
+# honk 启动会找此路径。内核本身不带 BTF。
+CONFIG_PACKAGE_vmlinux-btf=y
 
 # honk 不编入固件（2026-12-30 用户改定）：只编入上面 14 个 kmod 依赖，
 # 刷机后从 daeuniverse 源 apk add honk@daeuniverse luci-app-honk@daeuniverse
