@@ -134,6 +134,10 @@ UPDATE_VERSION() {
 #UPDATE_VERSION "软件包名" "测试版，true，可选，默认为否"
 #UPDATE_VERSION "sing-box"
 
+# 外置 BTF 包（2026-12-31）：QiuSimons/vmlinux-btf，编译时按本内核头文件生成 detached BTF
+# 需 host pahole（dwarves，WRT-CORE apt 已装）；克隆失败直接报错，不静默跳过
+git clone --depth=1 --single-branch --branch master "https://github.com/QiuSimons/vmlinux-btf.git" ./package/vmlinux-btf || exit 1
+
 #引入私有扩展脚本
 if [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
 	source "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh"
